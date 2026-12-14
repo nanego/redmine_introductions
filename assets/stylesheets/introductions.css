@@ -193,6 +193,16 @@ a.btn-replay:hover, a.btn-leave:hover {
     font-size: 20px;
 }
 
+.introjs-button {
+    display: inline-block;
+}
+
+/* Steps have no title, and tours are closed with the buttons added below the step text */
+.introjs-tooltip-header,
+.introjs-disabled {
+    display: none;
+}
+
 .introjs-prevbutton {
     float: none;
 }

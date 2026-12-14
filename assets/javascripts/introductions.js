@@ -1,4 +1,5 @@
 Introductions = {
+    current_intro: null,
     current_intro_steps: [],
     setIntroParams: function (selector, text, position, step) {
         var dom_selector, title
@@ -50,12 +51,20 @@ Introductions = {
             intro.goToStep(current_step)
         }
 
-        intro.start().oncomplete(function () {
+        intro.onComplete(function () {
             if (redirection_url) {
                 window.location.href = redirection_url
             }
         })
 
+        // Intro.js positions the tooltip before scrolling to the element: without a
+        // refresh, the tooltip of a tall element can end up off screen
+        intro.onAfterChange(function () {
+            intro.refresh()
+        })
+
+        Introductions.current_intro = intro
+        intro.start()
     }
 }
 

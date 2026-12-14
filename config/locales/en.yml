@@ -36,8 +36,8 @@ en:
   test_url: "test URL"
   step_text_hint: "Text for this step (HTML compatible)"
   change_url: "Different URL?"
-  prevLabel: "&larr;"
-  nextLabel: 'Next &rarr;'
+  prevLabel: "←"
+  nextLabel: 'Next →'
   nextPage: 'Next page'
   they_hid_it: "This introduction is disabled fro these users :"
   nobody_has_hidden_it: "This introduction has not been hidden by anybody."

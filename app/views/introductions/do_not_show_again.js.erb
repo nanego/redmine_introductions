@@ -2,7 +2,7 @@ var first_url = getParameterByName('first_url');
 if(first_url.length>0){
   window.location.href = first_url+"?no_intro=true";
 }else{
-  introJs().exit();
+  Introductions.current_intro.exit();
 }
 
 function getParameterByName(name) {
