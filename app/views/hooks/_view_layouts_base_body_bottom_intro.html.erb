@@ -15,7 +15,7 @@
 
         <% if params[:intro_id]
             @intros = Introduction.where(id: params[:intro_id])
-            @intros.each { |intro| intro.url = intro.url[0...-1] if intro.url[intro.url.length-1]=='$' } #remove this specific regex in order to test the intro
+            @intros.each { |intro| intro.url = intro.url.to_s.delete_suffix('$') } #remove this specific regex in order to test the intro
           else
             @intros = Introduction.active.not_disabled_by_user(User.current)
           end
@@ -28,8 +28,7 @@
             <% # if regex is invalid, do not throw exception and do not show the introduction
               begin
                 Regexp.new("#{intro.url}")
-              rescue
-                console.log('error_in_introduction_url')
+              rescue RegexpError
                 intro.url="error_in_introduction_url"
               end
             %>
@@ -56,7 +55,7 @@
                     if started
                         if step.url.present? && previous_step && step.url != previous_step.url %>
                             intro_id = <%= intro.id %>
-                            next_url = "<%= step.url %>"
+                            next_url = <%= raw step.url.to_json %>
                             next_step_number = <%= step.step %>
                             <% break %>
                         <% else %>

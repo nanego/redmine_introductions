@@ -1,6 +1,7 @@
 class IntroductionsController < ApplicationController
 
   before_action :require_admin, except: [:do_not_show_again, :update_last_view_date]
+  before_action :find_introduction, only: [:do_not_show_again, :update_last_view_date]
   layout "admin"
 
   def index
@@ -63,10 +64,7 @@ class IntroductionsController < ApplicationController
   end
 
   def do_not_show_again
-    @intro_user = IntroductionsUser.find_or_create_by(introduction_id: params[:introduction_id].to_i, user_id: User.current.id)
-    @intro_user.blocked = true
-    @intro_user.last_view = Time.now
-    @intro_user.save!
+    save_last_view(blocked: true)
   end
 
   def show_again
@@ -78,11 +76,24 @@ class IntroductionsController < ApplicationController
   end
 
   def update_last_view_date
-    @intro_user = IntroductionsUser.find_or_create_by(introduction_id: params[:introduction_id].to_i, user_id: User.current.id)
-    @intro_user.blocked = false
-    @intro_user.last_view = Time.now
-    @intro_user.save!
+    save_last_view(blocked: false)
     render action: "do_not_show_again"
+  end
+
+  private
+
+  def find_introduction
+    @introduction = Introduction.find(params[:introduction_id])
+  rescue ActiveRecord::RecordNotFound
+    render_404
+  end
+
+  # Anonymous visitors share a single user: one of them must not hide an introduction for all the others
+  def save_last_view(blocked:)
+    return if User.current.anonymous?
+
+    @intro_user = IntroductionsUser.find_or_initialize_by(introduction: @introduction, user: User.current)
+    @intro_user.update!(blocked: blocked, last_view: Time.now)
   end
 
 end

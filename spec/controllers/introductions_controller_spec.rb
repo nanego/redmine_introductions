@@ -77,6 +77,25 @@ describe IntroductionsController, type: :controller do
     expect(record.last_view.to_date).to eq Date.today
   end
 
+  it "does not record that an anonymous visitor hid an introduction" do
+    @request.session[:user_id] = nil
+
+    post :do_not_show_again, params: {format: "js", introduction_id: 1}
+    post :update_last_view_date, params: {format: "js", introduction_id: 1}
+
+    expect(response).to be_successful
+    expect(IntroductionsUser.where(introduction_id: 1)).to be_empty
+  end
+
+  it "does not record a view of a missing introduction" do
+    @request.session[:user_id] = 2
+
+    post :do_not_show_again, params: {format: "js", introduction_id: 999}
+
+    expect(response).to have_http_status(:not_found)
+    expect(IntroductionsUser.where(introduction_id: 999)).to be_empty
+  end
+
   it "should show again" do
     # setup
     IntroductionsUser.find_or_create_by(introduction_id: 1, user_id: 2)
