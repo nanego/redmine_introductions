@@ -89,6 +89,16 @@ describe IntroductionsController, type: :controller do
     expect(assigns(:intros_users)).to_not be_nil
   end
 
+  it "does not let a non-admin show an introduction again" do
+    IntroductionsUser.create!(introduction_id: 1, user_id: 3, blocked: true)
+    @request.session[:user_id] = 2
+
+    post :show_again, params: {format: "js", introduction_id: 1, user_id: 3}
+
+    expect(response).to have_http_status(:forbidden)
+    expect(IntroductionsUser.find_by(introduction_id: 1, user_id: 3)).to_not be_nil
+  end
+
   context "with rendered views" do
     render_views
 

@@ -1,6 +1,6 @@
 class IntroductionsController < ApplicationController
 
-  before_action :require_admin, except: [:do_not_show_again, :show_again, :update_last_view_date]
+  before_action :require_admin, except: [:do_not_show_again, :update_last_view_date]
   layout "admin"
 
   def index
