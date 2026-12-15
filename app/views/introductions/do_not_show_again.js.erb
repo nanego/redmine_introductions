@@ -1,13 +1,5 @@
-var first_url = getParameterByName('first_url');
-if(first_url.length>0){
-  window.location.href = first_url+"?no_intro=true";
+if(Introductions.first_url){
+  window.location.href = Introductions.first_url+"?no_intro=true";
 }else{
   Introductions.current_intro.exit();
-}
-
-function getParameterByName(name) {
-  name = name.replace(/[\[]/, "\\[").replace(/[\]]/, "\\]");
-  var regex = new RegExp("[\\?&]" + name + "=([^&#]*)"),
-      results = regex.exec(location.search);
-  return results == null ? "" : decodeURIComponent(results[1].replace(/\+/g, " "));
 }

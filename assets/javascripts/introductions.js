@@ -1,5 +1,6 @@
 Introductions = {
     current_intro: null,
+    first_url: null,
     current_intro_steps: [],
     setIntroParams: function (selector, text, position, step) {
         var dom_selector, title

@@ -10,7 +10,7 @@
         var next_step_number = 0;
         var current_step = 1;
         <% if params[:intro_step] %>
-        current_step = <%= params[:intro_step] %>;
+        current_step = <%= params[:intro_step].to_s.to_i %>;
         <% end %>
 
         <% if params[:intro_id]
@@ -102,12 +102,9 @@
                          }.to_json %>
             window.I18n = <%= locales.html_safe %>
 
-            var first_url
-            <% if params[:first_url].present? %>
-                first_url = '<%= params[:first_url] %>'
-            <% end %>
+            Introductions.first_url = <%= raw introduction_first_url.to_json %>
 
-            Introductions.startIntroductions(first_url || window.location.pathname, intro_id, next_url, next_step, current_step);
+            Introductions.startIntroductions(Introductions.first_url || window.location.pathname, intro_id, next_url, next_step, current_step);
         }
     }
 

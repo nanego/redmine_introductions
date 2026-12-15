@@ -102,6 +102,29 @@ describe IntroductionsController, type: :controller do
       expect(response).to be_successful
       expect(response.body).to include(User.find(2).name)
     end
+
+    it "does not inject the intro_step parameter into the page script" do
+      get :index, params: {intro_step: "alert(document.domain)"}
+
+      expect(response).to be_successful
+      expect(response.body).to_not include("alert(document.domain)")
+    end
+
+    it "keeps a local first_url" do
+      get :index, params: {intro_id: 1, multipage: "true", intro_step: "1", first_url: "/projects"}
+
+      expect(response.body).to include('Introductions.first_url = "/projects"')
+    end
+
+    ["javascript:alert(1)", "//example.com", "https://example.com/", "\";alert(1)//"].each do |url|
+      it "ignores the unsafe first_url #{url}" do
+        get :index, params: {intro_id: 1, multipage: "true", intro_step: "1", first_url: url}
+
+        expect(response).to be_successful
+        expect(response.body).to include("Introductions.first_url = null")
+        expect(response.body).to_not include("example.com/?", "alert(1)")
+      end
+    end
   end
 
 end
