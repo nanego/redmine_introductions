@@ -5,7 +5,12 @@ Introductions = {
     setIntroParams: function (selector, text, position, step) {
         var dom_selector, title
         if(selector){
-            dom_selector = document.querySelector(selector)
+            // jQuery.find accepts the jQuery extensions (:first...) used by older introductions
+            try {
+                dom_selector = jQuery.find(selector)[0]
+            } catch (e) {
+                console.warn('Invalid introduction selector: ' + selector)
+            }
         }
         Introductions.current_intro_steps.push(
             {
