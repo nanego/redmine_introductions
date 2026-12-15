@@ -89,4 +89,19 @@ describe IntroductionsController, type: :controller do
     expect(assigns(:intros_users)).to_not be_nil
   end
 
+  context "with rendered views" do
+    render_views
+
+    fixtures :introduction_steps
+
+    it "lists the users who have hidden the introduction" do
+      IntroductionsUser.create!(introduction_id: 1, user_id: 2, blocked: true, last_view: Time.now)
+
+      get :edit, params: {id: 1}
+
+      expect(response).to be_successful
+      expect(response.body).to include(User.find(2).name)
+    end
+  end
+
 end

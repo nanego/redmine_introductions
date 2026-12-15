@@ -10,7 +10,7 @@
             <%= f.submit t("reactivate"), class: 'introjs-button reactivate_btn' %>
           <% end %>
 
-          <%= intro_user.last_view.to_s(:short) %>
+          <%= intro_user.last_view.to_fs(:short) %>
           <%= link_to intro_user.user.name, user_path(intro_user.user) %>
           <%= content_tag :span, "[#{l("intro_permanently_blocked")}]", class: "permanent_tag" if intro_user.blocked? %>
 
